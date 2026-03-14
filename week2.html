@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Laporan Nilai Mahasiswa</title>
+    </head>
+    <body>
+
+        <h2>Laporan Nilai Mahasiswa</h2>
+        <pre id="output"></pre>
+
+        <script>
+let mahasiswa = [];
+
+function hitungNilaiAkhir(tugas, uts, uas){
+    return (tugas * 0.3) + (uts * 0.3) + (uas * 0.4);
+}
+
+function getGrade(nilai){
+    if(nilai >= 85) return "A";
+    else if(nilai >= 70) return "B";
+    else if(nilai >= 60) return "C";
+    else if(nilai >= 50) return "D";
+    else return "E";
+}
+
+function tambahMahasiswa(nama, nim, tugas, uts, uas){
+    let nilaiAkhir = hitungNilaiAkhir(tugas, uts, uas);
+    let nilai = getGrade(nilaiAkhir);
+
+    mahasiswa.push({
+        nama,
+        nim,
+        tugas,
+        uts,
+        uas,
+        nilaiAkhir,
+        nilai
+    });
+}
+
+function tampilkanLaporan(){
+    let hasil = "=== LAPORAN NILAI MAHASISWA ===\n\n";
+
+    mahasiswa.forEach(m => {
+        hasil += "Nama : " + m.nama + "\n";
+        hasil += "NIM : " + m.nim + "\n";
+        hasil += "Nilai Akhir : " + m.nilaiAkhir + "\n";
+        hasil += "Nilai : " + m.nilai + "\n";
+        hasil += "----------------------\n";
+    });
+
+    document.getElementById("output").textContent = hasil;
+}
+
+tambahMahasiswa("Andi","12345",80,75,90);
+tambahMahasiswa("Budi","12346",70,65,80);
+tambahMahasiswa("Citra","12347",90,85,88);
+
+tampilkanLaporan();
+</script>
+
+    </body>
+</html>
